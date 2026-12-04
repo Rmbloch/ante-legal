@@ -196,6 +196,8 @@ a { color: var(--glow); }
   font-weight: 700;
   white-space: nowrap;
 }
+a.chip { text-decoration: none; transition: border-color 0.2s ease, background 0.2s ease; }
+a.chip:hover { border-color: rgba(137, 171, 255, 0.7); background: rgba(137, 171, 255, 0.08); }
 .chip .dot {
   width: 7px;
   height: 7px;
@@ -330,6 +332,15 @@ a { color: var(--glow); }
   opacity: 0.6;
   filter: saturate(0.85);
 }
+.store-badge--live {
+  opacity: 1;
+  filter: none;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.store-badge--live:hover { border-color: rgba(255, 255, 255, 0.6); transform: translateY(-1px); }
+.store-badge--live:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .store-badge--live:hover { transform: none; } }
 .store-badge .apple { width: 28px; height: 34px; flex: none; }
 .store-badge .small {
   display: block;
